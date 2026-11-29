@@ -11,13 +11,15 @@ V2 的设备日志已经确认两个 `-lf` 广告 API 被拒绝，随后长时�
 但用户观察到一次覆盖在视频上的 loading，需要手动上划。
 日志没有 UI 事件和解密响应，尚不能确定该 loading 就由广告请求失败引起。
 
-此版本只改变 `ads3-normal-lf.zijieapi.com` 与
-`ads5-normal-lf.zijieapi.com` 的处理方式：
+此版本调整 `ads3-normal-lf.zijieapi.com` 与
+`ads5-normal-lf.zijieapi.com` 的处理方式，并补充两条广告域名规则：
 
 - 移除这两个域名的 TCP 整域拒绝，改用 Shadowrocket 内置 `reject-dict`，
   对两域的 HTTPS 请求立即返回 HTTP 200 与 `{}`。
 - 仅对这两个域名增加 MITM 和 UDP 拒绝，使 HTTP/3 有机会回落到可改写的 HTTPS。
 - 保留 V2 其他 15 条精确域名规则，无脚本、外部响应文件或新的运行依赖。
+- 精确拒绝连接日志中放行的 `ads3-normal-hl.zijieapi.com` 和
+  `ads5-normal-hl.zijieapi.com`。
 
 `{}` 是语法有效的空 JSON，**不是已经验证的红果“无广告”业务响应**。
 这是对“断连导致等待”这一假设的对照测试。App 可能接受、忽略或继续重试，
@@ -26,7 +28,7 @@ V2 的设备日志已经确认两个 `-lf` 广告 API 被拒绝，随后长时�
 正片 `reading-video.qznovelvod.com` 子域、`api5-normal-lf.fqnovel.com`、
 `api5-normal-sinfonlineb.fqnovel.com`、`reading.snssdk.com` 和共享主域不加入
 新增规则或 MITM。没有更改播放地址、剧集信息、账号或奖励状态。
-规则按域名生效，其他 App 对这两个广告域名的请求也会受到同样处理。
+规则按域名生效，其他 App 对上述广告域名的请求也会受到同样处理。
 
 ## 安装
 

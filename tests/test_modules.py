@@ -202,9 +202,13 @@ class ModuleTests(unittest.TestCase):
         old_api_rules = {
             f"DOMAIN,{host},REJECT,extended-matching" for host in ad_hosts
         }
+        hl_api_rules = {
+            "DOMAIN,ads3-normal-hl.zijieapi.com,REJECT,extended-matching",
+            "DOMAIN,ads5-normal-hl.zijieapi.com,REJECT,extended-matching",
+        }
         self.assertEqual(
             {r for r in experiment.rules if r.startswith("DOMAIN,")},
-            set(baseline.rules) - old_api_rules,
+            (set(baseline.rules) - old_api_rules) | hl_api_rules,
         )
         self.assertEqual(
             {r for r in experiment.rules if r.startswith("AND,")},

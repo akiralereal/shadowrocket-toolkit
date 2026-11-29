@@ -1,11 +1,13 @@
 #!name=iFansClub - Hongguo
-#!desc=更新时间：2026-11-15 | 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块
+#!desc=更新时间：2026-11-30 | 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块
 
 [Rule]
 AND,((DOMAIN,ads3-normal-lf.zijieapi.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,ads5-normal-lf.zijieapi.com),(PROTOCOL,UDP)),REJECT
 DOMAIN,ads3-normal.zijieapi.com,REJECT,extended-matching
 DOMAIN,ads5-normal.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads3-normal-hl.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT,extended-matching
 DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT,extended-matching
 DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT,extended-matching
 DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT,extended-matching
