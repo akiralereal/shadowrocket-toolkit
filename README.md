@@ -1,57 +1,7 @@
-# Shadowrocket 模块
+# Shadowrocket 旧订阅
 
-Shadowrocket 自用模块。
+主项目已更名为 [iFansClub Toolkit](https://github.com/akiralereal/ifansclub-toolkit)。新用户请前往主项目获取模块和使用说明，问题反馈也请提交到主项目。
 
-## 模块链接
+**已订阅的用户无需更换链接或重复添加模块。** 本仓库自动同步通过校验的 Shadowrocket 模块，保留原有文件路径与历史脚本。开启模块自动更新后，Shadowrocket 会按设置拉取更新，也可以手动更新。
 
-以下模块可以同时启用；点击链接框右上角的复制按钮，复制后在 Shadowrocket 中自行添加。
-
-<div><strong>🔵 去广告</strong> · 通用广告拦截，含高德地图、直播吧、微博开屏</div>
-
-```text
-https://raw.githubusercontent.com/akiralereal/shadowrocket-toolkit/main/dist/adblock.module
-```
-
-<div><strong>🔴 YouTube</strong> · 去广告、画中画与后台播放</div>
-
-```text
-https://raw.githubusercontent.com/akiralereal/shadowrocket-toolkit/main/dist/youtube.module
-```
-
-<div><strong>🟢 Spotify</strong> · 去播放广告与播放限制（部分功能）；如频繁切歌，请让 Spotify 直连或使用与账号同地区的节点</div>
-
-```text
-https://raw.githubusercontent.com/akiralereal/shadowrocket-toolkit/main/dist/spotify.module
-```
-
-<div><strong>🟠 红果短剧（Beta）</strong> · 去广告，独立模块，需开启 HTTPS 解密</div>
-
-```text
-https://raw.githubusercontent.com/akiralereal/shadowrocket-toolkit/main/dist/hongguo-loading-experimental.module
-```
-
-只启用一份红果去广告模块，确认自己的 Shadowrocket CA 证书已完全信任，重新应用配置后彻底退出并重开红果。
-Beta 阶段，广告拦截与自动续播仍需持续验证；如出现持续转圈、黑屏或无法续播，请关闭此模块，重新应用配置并重开红果。
-规则也会影响其他 App 对相同广告域名的请求。
-
-## 使用
-
-导入订阅后重新应用配置。需要处理 HTTPS 响应的功能必须开启 HTTPS 解密，并信任自己设备生成的 Shadowrocket CA 证书。
-
-所有运行脚本均镜像在本仓并固定到不可变提交，不直接加载其他仓库的脚本。第三方来源与许可证保存在 `third_party`。
-
-## 本地校验
-
-需要 Python 3.9+、Node.js 22+ 和完整 Git 历史。
-
-```sh
-python3 tools/build.py --check
-python3 tools/validate.py
-python3 -m unittest discover -s tests -v
-node --test tests/runtime.test.js
-python3 tools/audit_scripts.py --local-only
-```
-
-本地审计核对脚本哈希、固定提交中的脚本内容，以及源码和发布模块的引用。省略 `--local-only` 可进一步联网核对远端镜像和上游来源。
-
-更新运行脚本时，先运行 JavaScript 测试并提交脚本，再将 `third_party/scripts.json` 的提交和哈希、`src` 中的脚本引用更新到该提交；上游原始哈希保持不变，并记录本地修改。运行 `python3 tools/build.py --update-date 模块名` 重新生成受影响模块，完成上述校验后提交发布文件。
+这里仅用于兼容旧链接。开发者请将本地 Git 远程地址改为 `git@github.com:akiralereal/ifansclub-toolkit.git`。
